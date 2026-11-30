@@ -12,7 +12,7 @@ const UserRow = ({ user }) => (
         {user.name}
       </Text>
       <Text size="small" color="text-weak" truncate>
-        {user.role} · {user.status}
+        {user.role}
       </Text>
     </Box>
   </Box>
