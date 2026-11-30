@@ -38,7 +38,7 @@ export const ResourceStatus = ({ availability, iconOnly, weight }) => {
     <Box direction="row" align="center" gap="3xsmall" flex={false}>
       <Icon
         color={color}
-        size="xsmall"
+        size="small"
         aria-label={iconOnly ? `Availability: ${availability}` : undefined}
         aria-hidden={!iconOnly}
       />

@@ -28,7 +28,7 @@ export const ServerHealth = ({ health, iconOnly, label, weight }) => {
     <Box direction="row" align="center" gap="3xsmall" flex={false}>
       <Icon
         color={color}
-        size="xsmall"
+        size="small"
         aria-label={iconOnly ? `Health: ${health}` : undefined}
         aria-hidden={!iconOnly}
       />
