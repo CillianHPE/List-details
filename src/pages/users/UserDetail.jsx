@@ -187,8 +187,10 @@ const TEAM_GROUPS = [
     title: 'Access',
     pairs: [
       ['Status', 'status'],
-      ['Sign-in method', 'signIn'],
+      ['Verified', 'verified'],
+      ['Authorization source', 'authorizationSource'],
       ['Two-step verification', 'mfa'],
+      ['Last launched', 'lastActive'],
       ['Invited by', 'invitedBy'],
     ],
   },
@@ -214,17 +216,16 @@ const TEAM_TABS = [
     cta: 'Add to a team',
   },
   {
-    title: 'Projects',
+    title: 'Workspaces',
     icon: <Organization />,
-    emptyTitle: 'No projects assigned',
+    emptyTitle: 'No workspaces assigned',
     emptyDescription:
-      'Projects this member contributes to will be listed here.',
-    render: (user) => <Projects user={user} />,
+      'Workspaces this member can launch will be listed here.',
+    render: (user) => <Workspaces user={user} />,
   },
 ];
 
 const LEVEL_SEVERITY = { Manage: 'ok', Edit: 'ok', Run: 'ok', View: 'info' };
-const PROJECT_STATE = { Active: 'ok', Planning: 'info', 'On hold': 'warn' };
 
 const PlainList = ({ rows, children }) => (
   <List data={rows} pad="none" border={false}>
@@ -260,17 +261,17 @@ const Teams = ({ user }) => (
   </PlainList>
 );
 
-const Projects = ({ user }) => (
-  <PlainList rows={user.projects}>
-    {(p) => (
+const Workspaces = ({ user }) => (
+  <PlainList rows={user.workspaces}>
+    {(w) => (
       <>
         <Box>
-          <Anchor label={p.name} href="#" weight={500} />
+          <Anchor label={w.name} href="#" weight={500} />
           <Text size="small" color="text-weak">
-            {p.role}
+            {w.role}
           </Text>
         </Box>
-        <Text color="text-weak">{p.state}</Text>
+        <Text color="text-weak">{w.scope}</Text>
       </>
     )}
   </PlainList>
@@ -455,7 +456,7 @@ const DetailBody = ({ user, tab, setTab, groups = DETAIL_GROUPS }) => (
   </DetailTabs>
 );
 
-const TEAM_DATA = { Permissions: 'permissions', Teams: 'teams', Projects: 'projects' };
+const TEAM_DATA = { Permissions: 'permissions', Teams: 'teams', Workspaces: 'workspaces' };
 
 const TeamBody = ({ user, tab, setTab }) => (
   <DetailTabs activeIndex={tab} onActive={setTab}>

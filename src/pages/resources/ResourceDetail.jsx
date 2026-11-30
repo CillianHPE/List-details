@@ -98,17 +98,19 @@ const ResourceAlerts = ({ resource }) => {
 const Facet = ({ children }) => <Box gap="small">{children}</Box>;
 
 const Overview = ({ resource }) => {
-  const { os, ip, make, model, serial } = resource.overview;
+  const { service, type, workspace, scope, location, resourceId } =
+    resource.overview;
   return (
     <Facet>
-      <Card title="System">
+      <Card title="Resource">
         <Pairs
           pairs={[
-            ['Operating system', os],
-            ['IP address', ip],
-            ['Make', make],
-            ['Model', model],
-            ['Serial number', serial],
+            ['Service', service],
+            ['Type', type],
+            ['Workspace', workspace],
+            ['Scope', scope],
+            ['Location', location],
+            ['Resource ID', resourceId],
           ]}
         />
       </Card>
@@ -139,7 +141,7 @@ const Related = ({ resource }) => {
               <Box>
                 <ListPrimary>{r.name}</ListPrimary>
                 <Text size="small" color="text-weak">
-                  {r.ip}
+                  {r.type} · {r.location}
                 </Text>
               </Box>
               <ListStatus>
@@ -152,7 +154,7 @@ const Related = ({ resource }) => {
         <EmptyState
           level={4}
           title="No related resources"
-          description="Resources discovered in the same cluster will be listed here."
+          description="Resources in the same workspace will be listed here."
         />
       )}
     </Facet>

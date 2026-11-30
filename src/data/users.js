@@ -343,103 +343,111 @@ export const users = baseUsers.map((u, i) => {
   };
 });
 
-// Team members: a generic team-access page with its own people, fields and
-// wording so it reads as an example, not a copy of a product screen.
-// Used by Examples › Team members.
+// Team members: people from the DemoComp Industries sample data workbook
+// (Users sheet), so the example reads as a believable customer team rather
+// than a copy of a product screen. Used by Examples › Team members.
 const TEAM_DOMAIN = 'democomp.com';
 
+// name | role | verified | joined | last launched
 const TEAM_PEOPLE = [
-  ['Riya Mehta', 'Account owner', 'Active', 'Enabled', 'Single sign-on', 'Nov 3rd, 2025', '5 minutes ago', 'Self (created the team)'],
-  ['Tomás Ferreira', 'Engineer', 'Active', 'Enabled', 'Single sign-on', 'Nov 4th, 2025', 'Yesterday', 'Riya Mehta'],
-  ['Ingrid Lund', 'Analyst', 'Invited', 'Not set up', 'Email and password', 'Nov 5th, 2025', 'Never', 'Riya Mehta'],
-  ['Marcus Adeyemi', 'Viewer', 'Active', 'Not set up', 'Email and password', 'Nov 6th, 2025', '2 days ago', 'Tomás Ferreira'],
-  ['Hana Kobayashi', 'Engineer', 'Active', 'Enabled', 'Single sign-on', 'Nov 6th, 2025', '20 minutes ago', 'Riya Mehta'],
-  ['Luca Bianchi', 'Engineer', 'Active', 'Enabled', 'Single sign-on', 'Nov 7th, 2025', '1 hour ago', 'Tomás Ferreira'],
-  ['Amara Osei', 'Team admin', 'Active', 'Enabled', 'Single sign-on', 'Nov 7th, 2025', 'Just now', 'Riya Mehta'],
-  ['Felix Bauer', 'Analyst', 'Active', 'Enabled', 'Email and password', 'Nov 10th, 2025', '3 hours ago', 'Amara Osei'],
-  ['Zoe Lambert', 'Viewer', 'Invited', 'Not set up', 'Email and password', 'Nov 10th, 2025', 'Never', 'Amara Osei'],
-  ['Omar Haddad', 'Engineer', 'Active', 'Enabled', 'Single sign-on', 'Nov 11th, 2025', '4 hours ago', 'Tomás Ferreira'],
-  ['Sienna Park', 'Designer', 'Active', 'Enabled', 'Single sign-on', 'Nov 11th, 2025', 'Yesterday', 'Amara Osei'],
-  ['Mateo Álvarez', 'Engineer', 'Deactivated', 'Enabled', 'Single sign-on', 'Nov 12th, 2025', '3 weeks ago', 'Riya Mehta'],
-  ['Nadia Petrova', 'Analyst', 'Active', 'Enabled', 'Single sign-on', 'Nov 12th, 2025', '2 days ago', 'Felix Bauer'],
-  ['Kwame Mensah', 'Viewer', 'Active', 'Not set up', 'Email and password', 'Nov 13th, 2025', '1 week ago', 'Amara Osei'],
-  ['Elin Johansson', 'Team admin', 'Active', 'Enabled', 'Single sign-on', 'Nov 13th, 2025', '30 minutes ago', 'Riya Mehta'],
-  ['Arjun Nair', 'Engineer', 'Active', 'Enabled', 'Single sign-on', 'Nov 14th, 2025', '6 hours ago', 'Elin Johansson'],
-  ['Chloé Martin', 'Designer', 'Invited', 'Not set up', 'Single sign-on', 'Nov 17th, 2025', 'Never', 'Sienna Park'],
-  ['Daniel Novak', 'Engineer', 'Active', 'Enabled', 'Single sign-on', 'Nov 17th, 2025', 'Yesterday', 'Elin Johansson'],
-  ['Yara Saleh', 'Analyst', 'Active', 'Enabled', 'Email and password', 'Nov 18th, 2025', '5 days ago', 'Felix Bauer'],
-  ['Björn Eriksson', 'Viewer', 'Deactivated', 'Not set up', 'Email and password', 'Nov 18th, 2025', '2 weeks ago', 'Amara Osei'],
-  ['Priyanka Rao', 'Engineer', 'Active', 'Enabled', 'Single sign-on', 'Nov 19th, 2025', '45 minutes ago', 'Arjun Nair'],
-  ['Samuel Okoro', 'Analyst', 'Active', 'Enabled', 'Single sign-on', 'Nov 20th, 2025', '8 hours ago', 'Elin Johansson'],
-  ['Mia Chen', 'Designer', 'Active', 'Enabled', 'Single sign-on', 'Nov 20th, 2025', '2 hours ago', 'Sienna Park'],
-  ['Jonas Weber', 'Viewer', 'Invited', 'Not set up', 'Email and password', 'Nov 21st, 2025', 'Never', 'Kwame Mensah'],
+  ['Alex Morgan', 'Admin', 'Yes', 'Mar 24th, 2024', 'June 22nd, 2025 2:00 AM'],
+  ['Amelia Foster', 'Cloud architect', 'Yes', 'Oct 5th, 2023', 'April 5th, 2025 10:15 AM'],
+  ['Ava Williams', 'DevOps engineer', 'No', 'Jan 15th, 2023', 'May 15th, 2025 9:30 AM'],
+  ['Benjamin Schultz', 'Service operator', 'Unknown', 'Feb 8th, 2024', 'April 8th, 2025 4:15 PM'],
+  ['Casey Turner', 'Workspace admin', 'Yes', 'Nov 3rd, 2022', 'March 3rd, 2025 11:45 AM'],
+  ['Charlotte Nguyen', 'Read-only user', 'No', 'Apr 12th, 2023', 'February 12th, 2025 7:00 PM'],
+  ['Chloe Robinson', 'Capacity planner', 'Unknown', 'Nov 9th, 2023', 'February 9th, 2025 2:50 PM'],
+  ['Daniel Silva', 'Orders admin', 'Unknown', 'Jul 19th, 2024', 'January 19th, 2025 3:20 AM'],
+  ['Emily Harris', 'Virtualization specialist', 'Yes', 'May 30th, 2023', 'July 30th, 2025 4:40 PM'],
+  ['Emma Johansson', 'Billing admin', 'Yes', 'Sep 5th, 2023', 'December 5th, 2024 8:50 PM'],
+  ['Ethan Brown', 'Platform engineer', 'No', 'Dec 28th, 2022', 'November 28th, 2024 1:10 PM'],
+  ['Grace Thompson', 'Security administrator', 'No', 'Sep 7th, 2023', 'October 7th, 2025 6:30 AM'],
+  ['Harry Lewis', 'Automation engineer', 'Yes', 'Feb 16th, 2024', 'April 16th, 2025 7:25 AM'],
+  ['Henry Walker', 'Project manager', 'Unknown', 'May 17th, 2024', 'October 17th, 2025 6:40 AM'],
+  ['Isabella Laurent', 'Compliance officer', 'Yes', 'Aug 9th, 2023', 'September 9th, 2024 10:25 PM'],
+  ['James Mitchell', 'Infrastructure analyst', 'No', 'Dec 12th, 2024', 'May 12th, 2025 3:45 PM'],
+  ['Jamie Patel', 'Data admin', 'No', 'Oct 22nd, 2024', 'August 22nd, 2025 5:55 PM'],
+  ['Liam Oconnor', 'Security analyst', 'Unknown', 'Jun 14th, 2023', 'July 14th, 2025 12:30 PM'],
+  ['Lucas Moreau', 'Developer', 'Yes', 'Feb 1st, 2024', 'June 1st, 2025 2:45 AM'],
+  ['Maria Gomez', 'Auditor', 'No', 'Mar 30th, 2023', 'May 30th, 2025 9:00 AM'],
+  ['Mason Clark', 'Site reliability engineer', 'Unknown', 'Jan 7th, 2024', 'April 7th, 2025 4:35 PM'],
+  ['Mia Davis', 'Support specialist', 'Yes', 'Apr 25th, 2023', 'March 25th, 2025 11:20 AM'],
+  ['Noah Becker', 'Private cloud admin', 'No', 'Jul 11th, 2024', 'February 11th, 2025 7:50 PM'],
+  ['Oliver White', 'Database admin', 'Unknown', 'Jan 22nd, 2024', 'March 22nd, 2025 11:05 PM'],
+  ['Olivia Martin', 'Data engineer', 'Unknown', 'Sep 18th, 2023', 'January 18th, 2025 3:05 AM'],
+  ['Riley Chen', 'Network viewer', 'Yes', 'Nov 29th, 2024', 'December 29th, 2024 8:40 PM'],
+  ['Sofia Rossi', 'Edge technician', 'No', 'Aug 2nd, 2023', 'November 2nd, 2025 1:15 PM'],
+  ['Sophie Anderson', 'Storage administrator', 'Unknown', 'Mar 18th, 2023', 'June 18th, 2025 8:20 AM'],
+  ['Thomas Jackson', 'Backup operator', 'No', 'Aug 14th, 2024', 'November 14th, 2025 9:15 AM'],
+  ['William Taylor', 'Network engineer', 'Yes', 'Jul 25th, 2024', 'August 25th, 2025 1:55 PM'],
 ];
 
-// Permission sets by job title; admins and owners get the broadest set.
+// Verified (Yes / No / Unknown) drives the member status shown in the list.
+const STATUS_BY_VERIFIED = { Yes: 'Active', No: 'Invited', Unknown: 'Deactivated' };
+
+// Job titles fall into 3 access families that decide permissions and teams.
+const ADMIN_ROLES = /admin|administrator|officer|architect|manager/i;
+const VIEW_ROLES = /viewer|read-only|auditor|analyst|planner|specialist/i;
+const familyOf = (role) =>
+  ADMIN_ROLES.test(role) ? 'admin' : VIEW_ROLES.test(role) ? 'view' : 'operate';
+
+// Permission sets per family (roles from the User Roles sheet).
 const PERMISSIONS = {
-  'Account owner': [
-    ['Billing and plan', 'Manage'],
-    ['Members and teams', 'Manage'],
-    ['Projects', 'Manage'],
-    ['Audit log', 'View'],
+  admin: [
+    ['Workspace Administrator', 'Manage'],
+    ['Orders Administrator', 'Manage'],
+    ['Backup and Recovery Administrator', 'Manage'],
+    ['Observer', 'View'],
   ],
-  'Team admin': [
-    ['Members and teams', 'Manage'],
-    ['Projects', 'Manage'],
-    ['Audit log', 'View'],
+  operate: [
+    ['Workspace Operator', 'Edit'],
+    ['Backup and Recovery Operator', 'Run'],
+    ['Observer', 'View'],
   ],
-  Engineer: [
-    ['Projects', 'Edit'],
-    ['Deployments', 'Run'],
-    ['Secrets', 'View'],
+  view: [
+    ['Workspace Observer', 'View'],
+    ['Read Only', 'View'],
   ],
-  Designer: [
-    ['Projects', 'Edit'],
-    ['Design assets', 'Manage'],
-  ],
-  Analyst: [
-    ['Projects', 'View'],
-    ['Reports', 'Manage'],
-    ['Data exports', 'Run'],
-  ],
-  Viewer: [['Projects', 'View']],
 };
 
 const TEAMS = {
-  'Account owner': ['Leadership', 'Platform'],
-  'Team admin': ['Leadership', 'Platform'],
-  Engineer: ['Platform', 'Backend guild'],
-  Designer: ['Product design'],
-  Analyst: ['Insights'],
-  Viewer: [],
+  admin: ['Platform Engineering', 'Global Ops'],
+  operate: ['Global Ops', 'Edge West'],
+  view: ['FinOps US'],
 };
 
 const TEAM_SIZES = {
-  Leadership: 3,
-  Platform: 11,
-  'Backend guild': 7,
-  'Product design': 4,
-  Insights: 6,
+  'Platform Engineering': 9,
+  'Global Ops': 14,
+  'Edge West': 6,
+  'FinOps US': 5,
 };
 
-const PROJECTS = [
-  ['Checkout redesign', 'Active'],
-  ['Data warehouse migration', 'Active'],
-  ['Mobile app 2.0', 'Planning'],
-  ['Partner API', 'Active'],
-  ['Billing platform', 'On hold'],
+// Workspaces from the Resources sheet; scope policies from the Policies sheet.
+const WORKSPACES = [
+  ['Democomp-Global-Ops', 'Prod'],
+  ['Democomp-FinOps-US', 'Dev'],
+  ['Democomp-Retail-EU', 'Test'],
+  ['Democomp-Edge-West', 'Analytics'],
+  ['Democomp-Platform-Engineering', 'Prod'],
 ];
 
+const WORKSPACE_ROLE = {
+  admin: 'Workspace Administrator',
+  operate: 'Workspace Operator',
+  view: 'Workspace Observer',
+};
+
+const INVITERS = ['Alex Morgan', 'Casey Turner'];
+
 export const teamMembers = TEAM_PEOPLE.map(
-  ([name, role, status, mfa, signIn, created, lastActive, invitedBy], i) => {
+  ([name, role, verified, joined, lastLaunched], i) => {
     const [firstName, ...rest] = name.split(' ');
-    const username = name
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(' ', '.');
+    const username = name.toLowerCase().replace(' ', '.');
+    const status = STATUS_BY_VERIFIED[verified];
+    const family = familyOf(role);
     const invited = status === 'Invited';
-    const projectCount = invited ? 0 : role === 'Viewer' ? 1 : 1 + (i % 3);
+    const workspaceCount = invited ? 0 : family === 'view' ? 1 : 1 + (i % 3);
     return {
       id: `mbr_${(0x7f3a + i * 0x2b1).toString(16)}`,
       name,
@@ -453,21 +461,22 @@ export const teamMembers = TEAM_PEOPLE.map(
       email: `${username}@${TEAM_DOMAIN}`,
       role,
       status,
-      mfa,
-      signIn,
-      created,
-      lastActive,
-      invitedBy,
-      memberSince: invited ? 'Invite pending' : created,
+      verified,
+      authorizationSource: 'Local',
+      mfa: family === 'admin' || i % 3 === 0 ? 'Enabled' : 'Not set up',
+      created: joined,
+      lastActive: invited ? 'Never' : lastLaunched,
+      invitedBy: i === 0 ? 'Self (created the workspace)' : INVITERS[i % 2],
+      memberSince: invited ? 'Invite pending' : joined,
       permissions: invited
         ? []
-        : PERMISSIONS[role].map(([area, level]) => ({ area, level })),
+        : PERMISSIONS[family].map(([area, level]) => ({ area, level })),
       teams: invited
         ? []
-        : TEAMS[role].map((t) => ({ name: t, members: TEAM_SIZES[t] })),
-      projects: Array.from({ length: projectCount }, (_, k) => {
-        const [title, state] = PROJECTS[(i + k) % PROJECTS.length];
-        return { name: title, state, role: role === 'Viewer' ? 'Viewer' : 'Contributor' };
+        : TEAMS[family].map((t) => ({ name: t, members: TEAM_SIZES[t] })),
+      workspaces: Array.from({ length: workspaceCount }, (_, k) => {
+        const [title, scope] = WORKSPACES[(i + k) % WORKSPACES.length];
+        return { name: title, scope, role: WORKSPACE_ROLE[family] };
       }),
       // Fields the shared list row and search expect
       groups: [],

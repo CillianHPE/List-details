@@ -1,10 +1,8 @@
-// Monitored resources: a fictional set of cluster hosts and nodes for the
-// Monitored resources example. Each record carries alert counts, a system
-// overview, discovered traits and optional custom attributes so the detail
-// can show a mix of figures, tags, lists and pairs. Names are invented.
-
-const HOST = 'Bare-metal host';
-const NODE = 'Virtual node';
+// Monitored resources: the DemoComp Industries resources from the sample
+// data workbook (Resources sheet), spanning several services, workspaces and
+// scopes. Each record carries alert counts, a system overview, discovered
+// traits and optional custom attributes so the detail can show a mix of
+// figures, tags, lists and pairs. Availability is the only invention.
 
 const alerts = (critical, warning, ok, info, observed) => ({
   critical,
@@ -14,60 +12,58 @@ const alerts = (critical, warning, ok, info, observed) => ({
   observed,
 });
 
-const overview = (os, ip, make, model, serial) => ({
-  os,
-  ip,
-  make,
-  model,
-  serial,
-});
-
+// name | service | type | workspace | scope | location | availability
 const base = [
-  ['payments-host-01', '10.42.0.15', HOST, 'Healthy'],
-  ['payments-control-01', '172.25.22.53', NODE, 'Down'],
-  ['payments-node-03', '172.25.22.56', NODE, 'Healthy'],
-  ['payments-host-02', '10.42.0.16', HOST, 'Healthy'],
-  ['payments-host-03', '10.42.0.17', HOST, 'Healthy'],
-  ['analytics-host-01', '10.42.0.25', HOST, 'Unknown'],
-  ['analytics-host-02', '10.42.0.26', HOST, 'Healthy'],
-  ['analytics-control-01', '172.25.22.90', NODE, 'Healthy'],
-  ['analytics-node-01', '172.25.22.91', NODE, 'Healthy'],
-  ['analytics-node-02', '172.25.22.92', NODE, 'Healthy'],
-  ['analytics-node-03', '172.25.22.93', NODE, 'Unknown'],
-  ['orders-control-01', '10.42.1.10', NODE, 'Healthy'],
-  ['orders-node-01', '10.42.1.11', NODE, 'Healthy'],
-  ['orders-node-02', '10.42.1.12', NODE, 'Unknown'],
-  ['orders-node-03', '10.42.1.13', NODE, 'Unknown'],
-  ['staging-control-01', '10.42.2.10', NODE, 'Healthy'],
-  ['staging-node-01', '10.42.2.11', NODE, 'Unknown'],
-  ['staging-node-02', '10.42.2.12', NODE, 'Unknown'],
-  ['edge-gateway-01', '172.25.30.5', HOST, 'Unknown'],
+  ['Compute-Resource-001', 'Compute Ops Management', 'Compute cluster', 'Democomp-Global-Ops', 'Prod', 'Dublin, Ireland', 'Healthy'],
+  ['Compute-Resource-002', 'Compute Ops Management', 'Node group', 'Democomp-FinOps-US', 'Dev', 'New York, United States', 'Healthy'],
+  ['Compute-Resource-003', 'Compute Ops Management', 'Server group', 'Democomp-Retail-EU', 'Test', 'Frankfurt, Germany', 'Down'],
+  ['Compute-Resource-004', 'Compute Ops Management', 'Compute cluster', 'Democomp-Edge-West', 'Analytics', 'San Jose, United States', 'Healthy'],
+  ['Compute-Resource-005', 'Compute Ops Management', 'Node group', 'Democomp-Platform-Engineering', 'Prod', 'Tokyo, Japan', 'Healthy'],
+  ['Compute-Resource-006', 'Compute Ops Management', 'Server group', 'Democomp-Global-Ops', 'Compliance', 'Singapore, Singapore', 'Unknown'],
+  ['Aruba-Resource-011', 'Aruba Central', 'Device group', 'Democomp-Global-Ops', 'Prod', 'London, United Kingdom', 'Healthy'],
+  ['Aruba-Resource-012', 'Aruba Central', 'Wireless network', 'Democomp-FinOps-US', 'Dev', 'Chicago, United States', 'Healthy'],
+  ['Aruba-Resource-013', 'Aruba Central', 'Switch group', 'Democomp-Retail-EU', 'Test', 'Paris, France', 'Unknown'],
+  ['Aruba-Resource-014', 'Aruba Central', 'Gateway cluster', 'Democomp-Edge-West', 'Prod', 'Sydney, Australia', 'Healthy'],
+  ['Aruba-Resource-015', 'Aruba Central', 'Access point group', 'Democomp-Platform-Engineering', 'Prod', 'Mumbai, India', 'Healthy'],
+  ['PCE-Resource-021', 'Private Cloud Enterprise', 'Namespace', 'Democomp-Edge-West', 'Analytics', 'Dublin, Ireland', 'Healthy'],
+  ['PCE-Resource-022', 'Private Cloud Enterprise', 'Virtual machine pool', 'Democomp-Global-Ops', 'Prod', 'Frankfurt, Germany', 'Down'],
+  ['PCE-Resource-023', 'Private Cloud Enterprise', 'Container cluster', 'Democomp-FinOps-US', 'Dev', 'Fort Collins, United States', 'Healthy'],
+  ['PCE-Resource-024', 'Private Cloud Enterprise', 'Storage tier', 'Democomp-Retail-EU', 'Test', 'Amsterdam, Netherlands', 'Unknown'],
+  ['PCE-Resource-025', 'Private Cloud Enterprise', 'Namespace', 'Democomp-Platform-Engineering', 'Compliance', 'Zurich, Switzerland', 'Healthy'],
+  ['Block-Resource-031', 'Block Storage', 'Volume', 'Democomp-FinOps-US', 'Dev', 'Dallas, United States', 'Healthy'],
+  ['Block-Resource-032', 'Block Storage', 'Volume group', 'Democomp-Global-Ops', 'Prod', 'Dublin, Ireland', 'Healthy'],
+  ['Block-Resource-033', 'Block Storage', 'Snapshot collection', 'Democomp-Retail-EU', 'Prod', 'Stockholm, Sweden', 'Unknown'],
+  ['Block-Resource-034', 'Block Storage', 'Replication pair', 'Democomp-Edge-West', 'DR', 'São Paulo, Brazil', 'Healthy'],
+  ['Backup-Resource-041', 'Backup and Recovery', 'Protection policy', 'Democomp-Global-Ops', 'Prod', 'Dublin, Ireland', 'Healthy'],
+  ['Backup-Resource-042', 'Backup and Recovery', 'Recovery point', 'Democomp-FinOps-US', 'Compliance', 'Toronto, Canada', 'Healthy'],
+  ['Backup-Resource-043', 'Backup and Recovery', 'Backup vault', 'Democomp-Retail-EU', 'Prod', 'Johannesburg, South Africa', 'Unknown'],
+  ['DSCC-Resource-051', 'Data Services Cloud Console', 'Storage array', 'Democomp-Global-Ops', 'Prod', 'Singapore, Singapore', 'Healthy'],
+  ['DSCC-Resource-052', 'Data Services Cloud Console', 'Fleet instance', 'Democomp-Platform-Engineering', 'Analytics', 'Dubai, United Arab Emirates', 'Healthy'],
+  ['DSCC-Resource-053', 'Data Services Cloud Console', 'Storage system', 'Democomp-Edge-West', 'Prod', 'Tokyo, Japan', 'Healthy'],
+  ['PCAI-Resource-061', 'Private Cloud AI', 'AI workload cluster', 'Democomp-Platform-Engineering', 'Analytics', 'Fort Collins, United States', 'Unknown'],
+  ['PCAI-Resource-062', 'Private Cloud AI', 'ML training pool', 'Democomp-Global-Ops', 'Dev', 'Munich, Germany', 'Healthy'],
+  ['DR-Resource-071', 'Disaster Recovery', 'Recovery group', 'Democomp-Global-Ops', 'DR', 'Atlanta, United States', 'Healthy'],
+  ['DR-Resource-072', 'Disaster Recovery', 'Failover plan', 'Democomp-FinOps-US', 'DR', 'Cairo, Egypt', 'Unknown'],
 ];
 
-const serials = [
-  'HX5YCK2',
-  'HX7HQ93',
-  'HX3JDF1',
-  'HX9KPR7',
-  'HX2MVT8',
-  'HX6RBW4',
-  'HX8TCY2',
-  'HX4WDK6',
-  'HX1XFP9',
-  'HX5ZGL3',
-];
+const OWNERS = {
+  'Democomp-Global-Ops': 'Global Ops',
+  'Democomp-FinOps-US': 'FinOps US',
+  'Democomp-Retail-EU': 'Retail EU',
+  'Democomp-Edge-West': 'Edge West',
+  'Democomp-Platform-Engineering': 'Platform Engineering',
+};
 
-export const resources = base.map(([name, ip, model, availability], i) => {
-  const cluster = name.replace(/-(control|node|host|gateway)-\d+$/, '');
-  const isHost = model === HOST;
-  return {
+export const resources = base.map(
+  ([name, service, type, workspace, scope, location, availability], i) => ({
     id: name,
     name,
-    ip,
-    make: isHost ? 'Atlas Systems' : 'Hypervisor',
-    model,
+    service,
+    type,
+    workspace,
+    scope,
+    location,
     availability,
-    cluster,
     alerts:
       availability === 'Down'
         ? alerts(3, 2, 0, 1, 1)
@@ -76,43 +72,35 @@ export const resources = base.map(([name, ip, model, availability], i) => {
           : alerts(0, 1, 0, 0, i % 2),
     tickets: availability === 'Down' ? 2 : i % 4 === 0 ? 1 : 0,
     notes: i % 3 === 0 ? 2 : 0,
-    overview: isHost
-      ? overview(
-          'Hypervisor 8.1, build 31042',
-          `172.31.47.${30 + i}`,
-          'Atlas Systems',
-          'Atlas R240 rack server',
-          serials[i % serials.length],
-        )
-      : overview(
-          'Linux 6.8 (LTS)',
-          ip,
-          'Hypervisor',
-          NODE,
-          `VN-${serials[i % serials.length]}`,
-        ),
-    traits: isHost
-      ? ['Host', 'Gateway connected']
-      : [
-          'Cluster node',
-          availability === 'Healthy' ? 'Agent installed' : 'Agent offline',
-        ],
+    overview: {
+      service,
+      type,
+      workspace,
+      scope,
+      location,
+      resourceId: `res-${(0x3a2f10 + i * 0x1f3).toString(16)}`,
+    },
+    traits: [
+      type,
+      scope,
+      availability === 'Healthy' ? 'Agent connected' : 'Agent offline',
+    ],
     // Custom attributes are set by the tenant; several resources have none yet
     attributes:
       i % 3 === 0
         ? [
-            ['Environment', cluster === 'staging' ? 'Non-production' : 'Production'],
+            ['Environment', scope === 'Prod' ? 'Production' : 'Non-production'],
             ['Cost centre', `CC-${4100 + (i % 7)}`],
-            ['Owner', 'Platform engineering'],
+            ['Owner', OWNERS[workspace]],
           ]
         : [],
-  };
-});
+  }),
+);
 
-// Related resources: the other members of the same cluster
+// Related resources: the other members of the same workspace
 export const relatedResources = (resource) =>
   resources.filter(
-    (r) => r.cluster === resource.cluster && r.id !== resource.id,
+    (r) => r.workspace === resource.workspace && r.id !== resource.id,
   );
 
 export const AVAILABILITIES = ['Healthy', 'Down', 'Unknown'];

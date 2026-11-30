@@ -242,8 +242,13 @@ const Summary = ({ server }) => (
           ['Model', server.model],
           ['Serial number', server.serial],
           ['Product ID', server.productId],
+          ['Tags', server.tags.length ? server.tags.join(', ') : '--'],
           ['Operating system', server.os],
           ['Subscription', server.subscription],
+          [
+            'Support contact',
+            <Anchor label={server.supportContact} href="#" wordBreak="break-all" />,
+          ],
         ]}
       />
     </Card>

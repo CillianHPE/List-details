@@ -23,10 +23,10 @@ const theme = deepMerge(hpe, {
 //   #/anatomy  → Structure: lo-fi region/role map of the pattern
 //   #/behaviour/<key>, #/responsive/<key>, #/states/<key> → documentation pages
 //   #/v3       → Users in App Shell V3.1 (Figma 3250:15494)
-//   #/team-members → Team members, a generic team-access page (24 members)
+//   #/team-members → Team members, DemoComp team members from the sample-data workbook (30 members)
 //   #/accounts-cockpit → Accounts with Sales Cockpit content (Figma mNCeAPPHJ2E8NtLaJlqSpM)
-//   #/compute-servers → Fleet servers: health, firmware, hardware, storage, support
-//   #/opsramp-resources → Monitored cluster nodes: alerts, overview, related, attributes
+//   #/compute-servers → DemoComp compute fleet: health, firmware, hardware, storage, support
+//   #/opsramp-resources → DemoComp resources across services: alerts, overview, related, attributes
 const VERSIONS = [
   'anatomy',
   'v3',

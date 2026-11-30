@@ -11,7 +11,7 @@ const ResourceRow = ({ resource }) => (
         {resource.name}
       </Text>
       <Text size="small" color="text-weak" truncate>
-        {resource.model}
+        {resource.type} · {resource.service}
       </Text>
     </Box>
   </Box>

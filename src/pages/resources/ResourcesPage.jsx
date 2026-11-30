@@ -25,13 +25,13 @@ const QUICK_FILTERS = [
 ];
 
 const matches = (r, q) =>
-  [r.name, r.ip, r.make, r.model, r.cluster].some((v) =>
+  [r.name, r.service, r.type, r.workspace, r.scope, r.location].some((v) =>
     v.toLowerCase().includes(q),
   );
 
 export const ResourcesPage = () => (
   <ListDetailPage
-    title="Clusters"
+    title="Monitored resources"
     backLabel="Resource categories"
     items={resources}
     matches={matches}
