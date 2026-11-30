@@ -346,7 +346,7 @@ export const users = baseUsers.map((u, i) => {
 // Team members: a generic team-access page with its own people, fields and
 // wording so it reads as an example, not a copy of a product screen.
 // Used by Examples › Team members.
-const TEAM_DOMAIN = 'northwind.io';
+const TEAM_DOMAIN = 'democomp.com';
 
 const TEAM_PEOPLE = [
   ['Riya Mehta', 'Account owner', 'Active', 'Enabled', 'Single sign-on', 'Nov 3rd, 2025', '5 minutes ago', 'Self (created the team)'],
