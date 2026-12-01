@@ -46,6 +46,7 @@ const REDIRECTS = {
   crit: 'crit/2026-11-19',
   pattern: 'pattern/what',
   'v3-sparse': 'team-members',
+  users: 'team-members',
 };
 const readVersion = () => {
   const v = window.location.hash.replace(/^#\/?/, '');
